@@ -1,6 +1,5 @@
 pipeline {
     agent any
-
     environment {
         APP_NAME = 'simple-cicd-app'
         CONTAINER_NAME = 'my-running-app'
