@@ -1,8 +1,205 @@
 <!DOCTYPE html>
-<html>
-<head><title>CI/CD Demo</title></head>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevOps CI/CD Pipeline | Live Demo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(-45deg, #1e3c72, #2a5298, #6a11cb, #2575fc);
+            background-size: 400% 400%;
+            animation: gradientBG 12s ease infinite;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 20px;
+            padding: 50px 40px;
+            max-width: 700px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        .badge {
+            display: inline-block;
+            background: #00ff88;
+            color: #003322;
+            font-weight: 700;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            padding: 6px 14px;
+            border-radius: 50px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            font-size: 2.6rem;
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+
+        h1 span {
+            background: linear-gradient(90deg, #00ff88, #00d4ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.85;
+            margin-bottom: 35px;
+            line-height: 1.6;
+        }
+
+        .pipeline {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 35px;
+        }
+
+        .stage {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            padding: 14px 18px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: transform 0.25s ease;
+        }
+
+        .stage:hover {
+            transform: translateY(-4px);
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #00ff88;
+            box-shadow: 0 0 8px #00ff88;
+        }
+
+        .info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 15px;
+            margin-bottom: 35px;
+        }
+
+        .info-box {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 12px;
+            padding: 15px;
+        }
+
+        .info-box .label {
+            font-size: 0.7rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            opacity: 0.7;
+            margin-bottom: 6px;
+        }
+
+        .info-box .value {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #00ff88;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            background: linear-gradient(90deg, #00ff88, #00d4ff);
+            color: #002233;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 255, 136, 0.4);
+        }
+
+        footer {
+            margin-top: 30px;
+            font-size: 0.8rem;
+            opacity: 0.6;
+        }
+    </style>
+</head>
 <body>
-    <h1>Hello from Jenkins & Docker!</h1>
-    <p>Deployed automatically via CI/CD pipeline.</p>
+    <div class="card">
+        <div class="badge">● Live &amp; Deployed</div>
+
+        <h1>Automated with <span>Jenkins + Docker</span></h1>
+        <p class="subtitle">
+            This page is served from a Docker container that was built and deployed
+            automatically by a Jenkins CI/CD pipeline running on AWS EC2.
+        </p>
+
+        <div class="pipeline">
+            <div class="stage"><span class="dot"></span> Git Push</div>
+            <div class="stage"><span class="dot"></span> Build</div>
+            <div class="stage"><span class="dot"></span> Test</div>
+            <div class="stage"><span class="dot"></span> Deploy</div>
+        </div>
+
+        <div class="info">
+            <div class="info-box">
+                <div class="label">Build Tool</div>
+                <div class="value">Jenkins</div>
+            </div>
+            <div class="info-box">
+                <div class="label">Container</div>
+                <div class="value">Docker</div>
+            </div>
+            <div class="info-box">
+                <div class="label">Cloud</div>
+                <div class="value">AWS EC2</div>
+            </div>
+            <div class="info-box">
+                <div class="label">Pipeline</div>
+                <div class="value">CI / CD</div>
+            </div>
+        </div>
+
+        <a href="#" class="btn">Refresh to see latest build</a>
+
+        <footer>Deployed via Jenkins Pipeline &bull; Powered by Docker &amp; Nginx</footer>
+    </div>
 </body>
 </html>
