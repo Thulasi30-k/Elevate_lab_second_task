@@ -4,7 +4,6 @@ pipeline {
         APP_NAME = 'simple-cicd-app'
         CONTAINER_NAME = 'my-running-app'
     }
-
     stages {
         stage('Code') {
             steps {
